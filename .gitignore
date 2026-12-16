@@ -1,0 +1,15 @@
+# Verilator build outputs
+obj_dir/
+*.cpp
+*.h
+*.mk
+
+# Waveforms & simulation logs
+*.vcd
+*.fst
+*.ghw
+*.log
+
+# macOS & editor artifacts
+.DS_Store
+.vscode/
