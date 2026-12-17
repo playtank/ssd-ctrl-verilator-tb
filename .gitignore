@@ -13,3 +13,8 @@ obj_dir/
 # macOS & editor artifacts
 .DS_Store
 .vscode/
+# Project build and run outputs
+build/
+out/
+logs/
+waves/
