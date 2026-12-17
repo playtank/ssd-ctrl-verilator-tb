@@ -885,6 +885,8 @@ module ssd_ctrl_tb;
         @(posedge clk);
 
         directed();
+        $display("[%0t] STATUS directed phase done: cycle=%0d requests=%0d bins_full=%0d/%0d (goal=%0d hits/bin)",
+                 $time, cyc_total, req_total, cov.bins_full(), NBINS, cov_goal);
         randomized();
         idle(30);
         finish_run("stimulus complete");
