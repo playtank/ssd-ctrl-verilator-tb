@@ -725,6 +725,8 @@ module ssd_ctrl_tb;
         $display("  false fail indicator     : %0d", false_fail);
         if (wave == 1) $display("  wave windows             : %0d windows, %0d cycles", w_count, w_cycles);
         $display("-----------------------------------------------------------------------------");
+        $display("  [DIAG] mode=%s arb_max=%0d rsp_max=%0d bins=%0d/%0d err=%0d missed=%0d",
+                 mode_s, refm.arb_lat.max_v, refm.rsp_lat.max_v, cov.bins_full(), NBINS, mode_err, missed);
         $display("RESULT: %s", result);
         $display("=============================================================================");
 
