@@ -611,6 +611,20 @@ module ssd_ctrl_tb;
         drain();
         for (int k = 0; k < 8; k++) txn(1'b0, k, 8'h80 + k, 32'h0, 1 + (k % 2), 0, 0, 0);
         drain();
+
+        // ---- D13 four-way command contention with retry and host back-pressure
+        dbg_phase = 13;
+        $display("[%0t] SEQ D13 contention + retry + backpressure", $time);
+        set_bk_stall(2, 0);                                     // backend held: requests pile up pending
+        set_bp(2, 0);                                           // host holds rsp_ready low
+        expect_kind(4, 0);  txn(1'b1, 0, 8'h90, 32'h9000_0090, 6, 1, 0, 0);   // slow write, one retry
+        expect_kind(1, ref_model_c::init_data(8'h91));  rd(1, 8'h91, 1);
+        expect_kind(1, ref_model_c::init_data(8'h92));  rd(2, 8'h92, 1);
+        expect_kind(1, ref_model_c::init_data(8'h93));  rd(3, 8'h93, 1);
+        idle(4);  set_bk_stall(0, 0);                           // release: 4 eligible tags contend
+        idle(8);  set_bp(0, 0);  drain();
+        $display("[%0t] STATUS D13 arb_max=%0d rsp_max=%0d (limit %0d) bins_full=%0d/%0d",
+                 $time, refm.arb_lat.max_v, refm.rsp_lat.max_v, LAT_LIMIT, cov.bins_full(), NBINS);
     endtask
 
     // ------------------------------------------------------------------ constrained-random
