@@ -625,6 +625,12 @@ module ssd_ctrl_tb;
         idle(8);  set_bp(0, 0);  drain();
         $display("[%0t] STATUS D13 arb_max=%0d rsp_max=%0d (limit %0d) bins_full=%0d/%0d",
                  $time, refm.arb_lat.max_v, refm.rsp_lat.max_v, LAT_LIMIT, cov.bins_full(), NBINS);
+            // ---- Out-of-order completion check alongside D13 contention/retry/backpressure
+        dbg_phase = 14;
+        $display("[%0t] SEQ D14 out-of-order completions", $time);
+        expect_kind(1, ref_model_c::init_data(8'hA2));  rd(2, 8'hA2, 1);
+        expect_kind(1, ref_model_c::init_data(8'hA1));  rd(1, 8'hA1, 1);
+        drain();
     endtask
 
     // ------------------------------------------------------------------ constrained-random
